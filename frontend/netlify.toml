@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-side routing: every unmatched path must return index.html so a hard
+# refresh on /tickets/:id does not 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

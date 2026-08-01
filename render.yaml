@@ -1,0 +1,30 @@
+# Render Blueprint for the backend API.
+# In Render: New → Blueprint → connect this repository.
+# Secrets are marked `sync: false`, so Render prompts for them instead of
+# reading them from this file — nothing confidential is committed.
+services:
+  - type: web
+    name: supportdesk-ai-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRE
+        value: 7d
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      # Comma-separated list of allowed frontend origins.
+      # Update this to your Vercel/Netlify URL after the first deploy.
+      - key: CLIENT_URL
+        sync: false

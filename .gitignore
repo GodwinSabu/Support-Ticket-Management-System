@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment — real secrets must never be committed
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+
+# ...but the templates must be, so contributors know what to fill in
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Build output
+dist/
+build/
+frontend/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Misc
+coverage/
+.cache/
