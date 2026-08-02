@@ -57,14 +57,17 @@ because every admin endpoint independently verifies the JWT and the user's role.
 
 | Resource | URL |
 | --- | --- |
-| Frontend (Vercel) | `<add-after-deploying>` |
-| Backend API (Render) | `<add-after-deploying>` |
-| API health check | `<backend-url>/api/health` |
-| GitHub repository | `<add-after-pushing>` |
+| **Live application** | https://support-ticket-management-system-red.vercel.app |
+| **Backend API** | https://supportdesk-ai-api.onrender.com |
+| API health check | https://supportdesk-ai-api.onrender.com/api/health |
+| GitHub repository | https://github.com/GodwinSabu/Support-Ticket-Management-System |
 
-> Fill these in after following [Deployment](#deployment). The health endpoint reports
-> database connectivity and whether the Gemini key is configured, which makes it the
-> fastest way to confirm a deploy is healthy.
+> The health endpoint reports database connectivity and whether the Gemini key is
+> configured, which makes it the fastest way to confirm the deployment is healthy.
+>
+> **Note:** the backend runs on Render's free tier, which sleeps after 15 minutes of
+> inactivity. The first request after an idle period can take 30–60 seconds to respond
+> while the instance wakes. Every subsequent request is fast.
 
 ---
 
